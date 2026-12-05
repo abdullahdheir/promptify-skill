@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
 # Copy a generated prompt to the clipboard and save it in history.
 # Usage: copy.sh <file>   or   echo "prompt" | copy.sh
+#        copy.sh --history-only <file>   save to history, leave the clipboard alone
 set -u
+
+history_only=0
+if [ "${1:-}" = "--history-only" ]; then history_only=1; shift; fi
 
 if [ $# -ge 1 ] && [ -f "$1" ]; then
   text="$(cat "$1")"
@@ -19,6 +23,10 @@ hist="${PROMPTIFY_HOME:-$HOME/.promptify}/history"
 if mkdir -p "$hist" 2>/dev/null; then
   f="$hist/$(date +%Y%m%d-%H%M%S).md"
   printf '%s\n' "$text" > "$f" && ln -sf "$f" "$hist/../last.md" 2>/dev/null
+fi
+
+if [ "$history_only" = 1 ]; then
+  echo "promptify: saved ${f:-(history unavailable)}"; exit 0
 fi
 
 copy() { printf '%s' "$text" | "$@" 2>/dev/null; }

@@ -18,7 +18,23 @@ Write your idea roughly → get an expert prompt → it lands in your clipboard 
 | `--ar` | Prompt in Arabic (default English) |
 | `--short` / `--deep` | Compact / fully structured |
 | `--for=claude\|gpt\|gemini\|any` | Target model style |
+| `--copy` / `--review` / `--run` | Delivery mode for this run |
 | `--no-copy` | Don't touch the clipboard |
+
+### You choose what happens after the prompt is written
+
+| Mode | Behaviour |
+|---|---|
+| `copy` (default) | Copied to the clipboard — paste in the chat input, review, send |
+| `review` | Shown here → you approve / edit / cancel → it runs in the same session |
+| `run` | Shown and executed right away (falls back to `review` for destructive or outward-facing tasks, or unfilled placeholders) |
+
+```
+/promptify add dark mode --run          # this time only
+/promptify --mode review                # set your default
+```
+
+Precedence: flag → `mode:` in the project's `.promptify.md` → your default (`~/.promptify/config`) → `copy`.
 
 ### Project profile — `.promptify.md`
 
