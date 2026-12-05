@@ -1,0 +1,18 @@
+{
+  "name": "promptify",
+  "displayName": "Promptify",
+  "description": "Turns a rough request (Arabic or English) into an expert, ready-to-send prompt and copies it to the clipboard so you paste, review and send it.",
+  "author": {
+    "name": "Abdullah Dheir",
+    "url": "https://github.com/abdullahdheir"
+  },
+  "license": "MIT",
+  "keywords": [
+    "prompt-engineering",
+    "prompt",
+    "productivity",
+    "arabic"
+  ],
+  "homepage": "https://github.com/abdullahdheir/promptify-skill",
+  "repository": "https://github.com/abdullahdheir/promptify-skill"
+}

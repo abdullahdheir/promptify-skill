@@ -1,0 +1,7 @@
+{
+  "name": "promptify",
+  "owner": { "name": "Abdullah Dheir", "url": "https://github.com/abdullahdheir" },
+  "plugins": [
+    { "name": "promptify", "source": "./" }
+  ]
+}

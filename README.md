@@ -1,0 +1,41 @@
+# Promptify
+
+اكتب فكرتك بأي شكل (عربي أو إنجليزي) → يكتبلك برومت احترافي → ينسخه للـ clipboard → إنت تلصقه في خانة الشات، تراجعه، وترسله.
+
+Write your idea roughly → get an expert prompt → it lands in your clipboard → paste into the chat input, review, send.
+
+## Usage
+
+```
+/promptify صلح زر تسجيل الدخول ما بيشتغل على الموبايل
+/promptify add dark mode to the settings page --short
+/promptify اكتب مقال عن متجرنا لجمهور غزة --ar
+/promptify <paste an existing prompt to improve> --for=gpt
+```
+
+| Flag | Effect |
+|---|---|
+| `--ar` | Prompt in Arabic (default English) |
+| `--short` / `--deep` | Compact / fully structured |
+| `--for=claude\|gpt\|gemini\|any` | Target model style |
+| `--no-copy` | Don't touch the clipboard |
+
+What it does: reads your project (stack, files, `CLAUDE.md`/`AGENTS.md`) read-only, asks ≤3 questions only when a gap matters, writes the prompt using the right pattern (feature, bug, refactor, review, UI, SQL, writing, research…), self-checks it, copies it, and **stops** — it never executes the task.
+
+History: every prompt is saved in `~/.promptify/history/`, latest at `~/.promptify/last.md`.
+
+## Install
+
+```bash
+git clone https://github.com/abdullahdheir/promptify-skill.git && cd promptify-skill && ./install.sh
+```
+
+Symlinks the skill into each tool found: Claude Code, Codex CLI, Gemini CLI, Cursor, Copilot CLI and `~/.agents/skills`. Remove with `./install.sh --uninstall`.
+
+Claude Code as a plugin: `/plugin marketplace add abdullahdheir/promptify-skill` then `/plugin install promptify`.
+
+Tools without Agent Skills support (e.g. Windsurf, ChatGPT): paste `skills/promptify/SKILL.md` as a custom command / workflow / custom instructions.
+
+## Why the clipboard?
+
+No AI CLI or IDE lets a skill write into your chat input box. The clipboard is the one mechanism that works everywhere, and it keeps you in control: you see and edit the prompt before anything is sent.
