@@ -1,7 +1,7 @@
 ---
 name: promptify
 description: Turn a rough request (any language, including Arabic) into a high-quality, ready-to-send prompt, copy it to the clipboard, and STOP so the user can paste it into the chat input, review it, and send it. Use when the user types /promptify, or says "promptify", "write me a prompt", "improve this prompt", "اكتب لي برومت", "حسّن البرومت", "حوّلها لبرومت". Never performs the task itself.
-argument-hint: "<rough request> [--ar] [--short] [--deep] [--for=claude|gpt|gemini|any]"
+argument-hint: "<rough request> | @template <details> | --init | --save <name> | --list  [--ar] [--lean] [--deep] [--for=claude|gpt|gemini|any]"
 ---
 
 # Promptify — rough idea in, expert prompt out
@@ -13,8 +13,9 @@ one excellent prompt that they will paste into the chat input, review, and send 
 
 1. **Do not do the task.** No code changes, no file edits, no answers to the underlying question.
    Your only output is the prompt (plus a 1–3 line note).
-2. Allowed tools: read-only context gathering (list/read/search files, `git status`/`git log`)
-   and the clipboard script. Nothing that changes the project.
+2. Allowed tools: read-only context gathering (list/read/search files, `git status`/`git log`),
+   the clipboard script, and the library script. The only files you may write are the project
+   profile (`--init`) and library templates (`--save` / `--delete`).
 3. Never invent facts (file names, versions, APIs, error text). Unknown → a `⟪placeholder⟫`
    or an explicit assumption.
 4. After delivering, **stop**. Do not ask "shall I run it?" — the user sends it when ready.
@@ -35,6 +36,15 @@ message. Flags (optional, anywhere in the text):
 
 If the user pasted an existing prompt to improve, keep their intent and facts, fix the rest.
 
+**Management commands** — follow `references/modes.md` for these, then stop:
+
+| Command | Effect |
+|---|---|
+| `--init` | Create/refresh the project profile `.promptify.md` (one-time, makes every later run cheaper) |
+| `@name <details>` | Fill saved template `name` with the details and deliver it as usual |
+| `--save <name> [--project]` | Save the prompt you are generating (or the last one, if no request) as a reusable template |
+| `--list` · `--show @name` · `--delete @name` | Browse / inspect / remove templates |
+
 ## Workflow
 
 ### 1. Understand the intent
@@ -44,13 +54,22 @@ Identify in one pass: the **goal** (what outcome), the **task type** (see
 ### 2. Gather context (fast, read-only, ≤ 4 tool calls)
 Promptify itself must be cheap: use search/glob and read only the lines you need (manifest
 `dependencies`, the top of a file, the function in question). Never read whole large files or
-scan the repo. If you are inside a project, ground the prompt in reality:
+scan the repo.
+
+**Profile first:** if `.promptify.md` exists at the project root (`git rev-parse --show-toplevel`,
+else the current dir), read it and treat it as the source of truth for stack, paths, commands,
+conventions and prompt defaults (its defaults apply unless the user passed a flag). Then only
+read what is specific to this request — skip the manifest and rules files below.
+
+Without a profile, ground the prompt in reality:
 - Stack and versions: `package.json`, `pubspec.yaml`, `composer.json`, `pyproject.toml`, `go.mod`, etc.
 - Project rules: `CLAUDE.md`, `AGENTS.md`, `.cursorrules`, `GEMINI.md` (reference them, don't copy them).
 - Files the user named or clearly meant → confirm the real paths.
 - For a bug: the relevant file(s) and any error text the user pasted (keep it **verbatim**).
 
-Skip this step for non-code requests or when there is no project.
+Skip this step for non-code requests or when there is no project. If there is a project but no
+profile, add one line to your final note: "Tip: `/promptify --init` makes future prompts faster
+and cheaper." (once per conversation).
 
 ### 3. Fill gaps — ask only what changes the result
 If a missing fact would **materially change** the outcome and cannot be inferred, ask

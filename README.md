@@ -20,6 +20,25 @@ Write your idea roughly → get an expert prompt → it lands in your clipboard 
 | `--for=claude\|gpt\|gemini\|any` | Target model style |
 | `--no-copy` | Don't touch the clipboard |
 
+### Project profile — `.promptify.md`
+
+```
+/promptify --init
+```
+
+Creates a ≤ 40-line profile at the project root: stack, key paths, commands, conventions, what not to touch, and your prompt defaults. Every later run reads this one file instead of exploring the project — faster, cheaper, more accurate. Edit it freely; commit it to share with your team.
+
+### Prompt library — reusable templates
+
+```
+/promptify review my checkout PR --save review-pr      # generate + save as a template
+/promptify --save fix-bug                              # save the last prompt
+/promptify @review-pr payments refactor branch         # reuse: fills the {{slots}}
+/promptify --list | --show @review-pr | --delete @review-pr
+```
+
+Templates are generalized with `{{slots}}`. Global ones live in `~/.promptify/library/`; add `--project` to save in `<repo>/.promptify/prompts/` and share via git. Deleted templates go to `~/.promptify/trash/`.
+
 What it does: reads your project (stack, files, `CLAUDE.md`/`AGENTS.md`) read-only, asks ≤3 questions only when a gap matters, writes the prompt using the right pattern (feature, bug, refactor, review, UI, SQL, writing, research…), self-checks it, copies it, and **stops** — it never executes the task.
 
 History: every prompt is saved in `~/.promptify/history/`, latest at `~/.promptify/last.md`.
