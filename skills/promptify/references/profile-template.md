@@ -25,6 +25,7 @@ Fill only the lines you can back with facts; delete the rest. Keep it ≤ 40 lin
 - <generated files, migrations already applied, vendored code, public API contracts…>
 
 ## Prompt defaults
-- language: en · target: any · mode: lean
+- language: en · target: any · style: lean
+- mode: copy   <!-- copy | review | run: what happens after the prompt is written -->
 - output cap: <e.g. "≤ 5 bullets, no full-file dumps">
 ```
